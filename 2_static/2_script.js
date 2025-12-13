@@ -40,25 +40,26 @@ function showModal(html, opts={ ok:"OK", cancel:null, onOk:null, onCancel:null }
   row.className = "row";
 
   if (opts.cancel) {
-    const c = document.createElement("button");
-    c.className = "btn btn-ghost";
-    c.textContent = opts.cancel;
-    c.onclick = () => {
+    const cancelButton = document.createElement("button");
+    cancelButton.className = "btn btn-ghost";
+    cancelButton.textContent = opts.cancel;
+
+    cancelButton.addEventListener("click", () => {
       modal.style.display = "none";
       if (opts.onCancel) opts.onCancel();
-    };
-    row.appendChild(c);
+    });
+    row.appendChild(cancelButton);
   }
 
   if (opts.ok) {
-    const b = document.createElement("button");
-    b.className = "btn btn-primary";
-    b.textContent = opts.ok;
-    b.onclick = () => {
+    const okButton = document.createElement("button");
+    okButton.className = "btn btn-primary";
+    okButton.textContent = opts.ok;
+    okButton.addEventListener ('click', () => {
       modal.style.display = "none";
       if (opts.onOk) opts.onOk();
-    };
-    row.appendChild(b);
+    });
+    row.appendChild(okButton);
   }
 
   card.appendChild(row);
@@ -108,7 +109,7 @@ function renderBoard() {
         img.className = "place-image";
 
         let imgName = place.name.replace(/\s+/g, "_") + ".jpg";
-        img.src = `/static/images/${imgName}`;
+        img.src = `/2_static/2_images/${imgName}`;
         cell.appendChild(img);
 
 
@@ -127,7 +128,7 @@ function renderBoard() {
             cell.classList.add("locked");
         }
 
-        cell.onclick = () => onCellClick(place.id, dist);
+        cell.addEventListener("click", () => onCellClick(place.id, dist));
         boardEl.appendChild(cell);
     });
 
@@ -292,13 +293,13 @@ async function startGame() {
 }
 
 
-continueBtn.onclick = async () => {
+continueBtn.addEventListener("click", async () => {
   document.getElementById("rules-screen").style.display = "none";
   document.getElementById("game-screen").style.display = "block";
   await refreshState();
-};
+});
 
 
-startBtn.onclick = startGame;
-tradeBtn.onclick = tradeEnergy;
-restartBtn.onclick = () => location.reload();
+startBtn.addEventListener("click", startGame);
+tradeBtn.addEventListener("click", tradeEnergy);
+restartBtn.addEventListener("click", () => location.reload());

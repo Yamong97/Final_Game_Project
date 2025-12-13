@@ -227,17 +227,21 @@ button.btn{
 
 
 .status {
+    position: fixed;
+    top: 45%;
+    left: 20px;
+    transform: translateY(-50%);
     background: rgba(255,255,255,0.10);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-radius: 14px;
     padding: 14px;
-    margin-top: 18px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 10px;
     font-size: 18px;
+    z-index: 1000;
 }
-
 
 
 .modal{
@@ -282,13 +286,16 @@ button.btn{
 }
 
 
-
-
 .trade-container {
     width: 100%;
-    display: flex;
-    justify-content: center;
     margin: 16px 0;
+    position: fixed;
+    top: 50%;
+    left: 23px;
+    z-index: 1000;
+    gap: 10px;
+    padding: 14px;
+    flex-direction: column;
 }
 
 

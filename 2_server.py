@@ -1,8 +1,7 @@
 from flask import Flask, request, jsonify, render_template
 import math, random
 import mysql.connector
-
-app = Flask(__name__, template_folder='templates', static_folder='static')
+app = Flask(__name__, template_folder='2_templates', static_folder='2_static')
 
 
 DB_CONFIG = {
